@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>여찌 왕국</title>
+    <style>
+        /* --- 기본 설정 (White & Gold Theme) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@100;400;900&family=Gothic+A1:wght@900&display=swap');
+
+        :root {
+            --bg-color: #f4f6f9;
+            --container-bg: #ffffff;
+            --text-color: #222222;
+            --accent-color: #d4af37;
+            --danger-color: #8b0000;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Nanum Myeongjo', serif;
+            margin: 0;
+            padding: 20px 0; /* 모바일에서는 패딩을 줄임 */
+            overflow-x: hidden;
+            transition: all 0.5s ease;
+            min-height: 100vh; /* height 대신 min-height 사용 추천 */
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            background-color: var(--container-bg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.5s ease;
+            width: 90%; /* 모바일에서 좌우 여백 확보 */
+            box-sizing: border-box; /* 패딩 포함 크기 계산 */
+        }
+
+        /* --- 프로필 이미지 --- */
+        .profile-img-box {
+            width: 100%; /* 반응형 너비 */
+            max-width: 300px; /* 최대 너비 제한 */
+            height: auto;
+            margin: 0 auto 40px; /* 마진 조정 */
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 3px solid var(--accent-color);
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .profile-img-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- 정보 그리드 --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* PC: 2열 */
+            gap: 25px;
+            text-align: left;
+            margin-bottom: 40px;
+            padding: 10px;
+        }
+
+        .info-item {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .info-item h3 {
+            font-size: 0.85rem;
+            color: #777;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        .info-item p {
+            font-size: 1.1rem; /* 모바일을 위해 약간 축소 */
+            font-weight: 800;
+            margin: 0;
+            word-break: keep-all; /* 단어 단위 줄바꿈 */
+        }
+
+        /* --- 텍스트 박스 --- */
+        .quote-box {
+            font-size: 1.1rem; /* 폰트 사이즈 조정 */
+            line-height: 1.8;
+            margin: 40px 0;
+            padding: 25px;
+            border-left: 4px solid var(--accent-color);
+            background: #f8f8f8;
+            text-align: left;
+            min-height: 180px; /* 높이 조정 */
+            display: flex;
+            align-items: center;
+            border-radius: 0 15px 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* --- 버튼 섹션 --- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+            padding-bottom: 20px;
+            flex-wrap: wrap; /* 모바일에서 줄바꿈 허용 */
+        }
+
+        .btn {
+            padding: 15px 0; /* 좌우 패딩 대신 width 사용 고려 */
+            width: 160px; /* 기본 너비 */
+            border: 2px solid var(--accent-color);
+            background: var(--accent-color);
+            color: #fff;
+            font-family: 'Nanum Myeongjo', serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            border-radius: 50px;
+            z-index: 20;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-danger {
+            background: #fff;
+            color: #555;
+            border-color: #ddd;
+        }
+
+        .btn-danger:hover {
+            background: #ffebee;
+            color: #d32f2f;
+            border-color: #d32f2f;
+            animation: warn-shake 0.3s infinite;
+        }
+
+        @keyframes warn-shake {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(-2px, 0); }
+            50% { transform: translate(2px, 0); }
+            75% { transform: translate(-2px, 0); }
+            100% { transform: translate(0, 0); }
+        }
+
+        footer {
+            margin-top: 60px;
+            font-size: 0.75rem;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            word-break: keep-all;
+        }
+
+        /* --- 📱 모바일 최적화 (Media Query) --- */
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 20px; /* 패딩 축소 */
+                width: 95%;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr; /* 1열로 변경 */
+                gap: 15px;
+            }
+
+            .btn-group {
+                flex-direction: column; /* 버튼 세로 정렬 */
+                gap: 10px;
+                height: auto;
+            }
+
+            .btn {
+                width: 100%; /* 버튼 너비 꽉 채우기 */
+            }
+
+            .quote-box {
+                font-size: 1rem; /* 폰트 더 작게 */
+                padding: 20px;
+                min-height: auto; /* 높이 제한 해제 */
+            }
+
+            h1 { font-size: 2rem; } /* 제목 크기 조정 등 필요 시 추가 */
+        }
+
+        /* --- 🩸 얀데레 모드 (Yandere Mode) CSS --- */
+        
+        body.yandere-mode {
+            background-color: #000;
+            overflow: hidden; 
+        }
+
+        body.yandere-mode .container {
+            background-color: #111;
+            border-color: #330000;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.4);
+            opacity: 0.9;
+        }
+
+        body.yandere-mode h3, 
+        body.yandere-mode p, 
+        body.yandere-mode .subtitle {
+            color: #555;
+        }
+
+        body.yandere-mode .info-item {
+            background: #0a0a0a;
+            border-left-color: #330000;
+        }
+
+        body.yandere-mode .quote-box {
+            background-color: #000;
+            border-left: 5px solid red;
+            color: red;
+            font-family: 'Gothic A1', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem; /* 모바일 대응 사이즈 조정 */
+            text-shadow: 0 0 10px red;
+            box-shadow: inset 0 0 50px rgba(255,0,0,0.3);
+        }
+
+        body.yandere-mode .profile-img-box {
+            border-color: red;
+            animation: violent-shake 0.1s infinite;
+            filter: contrast(1.5) grayscale(100%) sepia(100%) hue-rotate(-50deg) saturate(3);
+        }
+
+        @keyframes violent-shake {
+            0% { transform: translate(2px, 2px) rotate(0deg); }
+            10% { transform: translate(-2px, -3px) rotate(-2deg); }
+            20% { transform: translate(-4px, 0px) rotate(2deg); }
+            30% { transform: translate(4px, 3px) rotate(0deg); }
+            40% { transform: translate(2px, -2px) rotate(2deg); }
+            50% { transform: translate(-2px, 3px) rotate(-2deg); }
+            60% { transform: translate(-4px, 2px) rotate(0deg); }
+            70% { transform: translate(4px, 2px) rotate(-2deg); }
+            80% { transform: translate(-2px, -2px) rotate(2deg); }
+            90% { transform: translate(2px, 3px) rotate(0deg); }
+            100% { transform: translate(2px, -3px) rotate(-2deg); }
+        }
+
+        /* 화면 도배용 텍스트 */
+        .obsessive-text {
+            position: fixed;
+            color: rgba(255, 0, 0, 0.9);
+            font-family: 'Gothic A1', sans-serif;
+            font-weight: 900;
+            pointer-events: none;
+            z-index: 100;
+            user-select: none;
+            text-shadow: 3px 3px 0 #000;
+            white-space: nowrap;
+        }
+
+        .red-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 20%, rgba(100,0,0,0.9) 90%);
+            z-index: 50;
+            pointer-events: none;
+            display: none;
+            mix-blend-mode: multiply;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="red-overlay"></div>
+
+    <div class="container">
+        
+        <div class="profile-img-box">
+            <img src="https://raw.githubusercontent.com/ijayeochan-cell/crak-jayeo/refs/heads/main/pppdpafp.png" alt="자여찌 프로필 이미지">
+        </div>
+
+        <section class="info-grid">
+            <div class="info-item">
+                <h3>Creator</h3>
+                <p>자여찌</p>
+            </div>
+            <div class="info-item">
+                <h3>Age / Specialty</h3>
+                <p>30세 / #내상 #시한부 전문가</p>
+            </div>
+            <div class="info-item">
+                <h3>Physical</h3>
+                <p>183cm / H컵</p>
+            </div>
+            <div class="info-item">
+                <h3>Status</h3>
+                <p style="color: var(--accent-color);" id="status-text">🟢배 벅벅 긁는중</p>
+            </div>
+        </section>
+
+        <div class="quote-box" id="quote-area">
+            <div>
+                "우매한 독자여, 비극의 미학을 아느냐?<br>
+                본녀의 세계에서 얄팍한 해피엔딩 따위는 취급하지 않느니라.<br>
+                <br>
+                감히 본녀의 숭고한 예술 활동에 토를 달지 말거라.<br>
+                이곳에서 너는 그저 내 손가락에 놀아나는 장난감일 뿐..."
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn" id="join-btn" onclick="alert('훌륭한 선택이노라.')">팔로우</button>
+            <button class="btn btn-danger" id="danger-btn">언팔로우</button>
+        </div>
+        
+        <footer>
+            © 2026 THE GOLDEN ABYSS. Exclusively for {user}. <br>
+            <span style="font-size: 0.6rem; letter-spacing: 2px; margin-top: 10px; display: block;">PLEASE LOVE ME. DON'T LEAVE ME.</span>
+        </footer>
+    </div>
+
+    <script>
+        const body = document.body;
+        const dangerBtn = document.getElementById('danger-btn');
+        const joinBtn = document.getElementById('join-btn');
+        const quoteBox = document.getElementById('quote-area');
+        const statusText = document.getElementById('status-text');
+        const overlay = document.querySelector('.red-overlay');
+        
+        const yandereTexts = [
+            "가지마", "어딜가?", "못가", "영원히 함께야", "죽어도 못보내", 
+            "나만 봐", "사랑해", "날 버리지마", "넌 내꺼야", "도망 못 가",
+            "취소는 없어", "우린 하나야", "왜 도망가?", "나빠", "안돼",
+            "DON'T LEAVE", "STAY", "FOREVER", "MINE", "LOCK"
+        ];
+
+        function spawnText() {
+            const text = document.createElement('div');
+            text.innerText = yandereTexts[Math.floor(Math.random() * yandereTexts.length)];
+            text.className = 'obsessive-text';
+            
+            const x = Math.random() * (window.innerWidth - 50); // 화면 밖으로 나가는 것 방지
+            const y = Math.random() * (window.innerHeight - 50);
+            
+            // 모바일에서는 텍스트 크기를 조금 줄임
+            let minSize = 1.5;
+            let maxSize = 4;
+            if (window.innerWidth < 600) {
+                minSize = 1;
+                maxSize = 2.5;
+            }
+
+            const size = Math.random() * maxSize + minSize; 
+            const rotate = Math.random() * 90 - 45; 
+            
+            text.style.left = `${x}px`;
+            text.style.top = `${y}px`;
+            text.style.fontSize = `${size}rem`;
+            text.style.transform = `rotate(${rotate}deg)`;
+            text.style.opacity = Math.random() * 0.7 + 0.3;
+
+            body.appendChild(text);
+        }
+
+        // [이벤트 1] 마우스 올렸을 때 (경고 멘트)
+        dangerBtn.addEventListener('mouseenter', () => {
+            dangerBtn.innerText = "정말... 갈 거야?";
+        });
+
+        // [이벤트 2] 마우스 뗐을 때 (복구)
+        dangerBtn.addEventListener('mouseleave', () => {
+            dangerBtn.innerText = "언팔로우";
+        });
+
+        // [이벤트 3] 클릭했을 때 (🔥 얀데레 모드 발동)
+        dangerBtn.addEventListener('click', () => {
+            // 버튼 삭제
+            dangerBtn.remove();
+            joinBtn.remove(); 
+
+            // 테마 변경
+            body.classList.add('yandere-mode');
+            overlay.style.display = 'block';
+
+            // 멘트 변경
+            quoteBox.innerHTML = `
+                <div>
+                    "아... 눌러버렸네?<br>
+                    <span style='font-size: 1.5rem; color: #fff;'>이제 못 가. 절대로.</span><br>
+                    구독 취소 버튼 같은 건 처음부터 없었어.<br>
+                    이제 우린 <strong>영원히</strong> 함께하는 거야, 주인님..."
+                </div>
+            `;
+            
+            statusText.innerText = "LOCKED WITH {USER} FOREVER";
+            statusText.style.color = "red";
+
+            // 텍스트 폭발 생성
+            let count = 0;
+            const interval = setInterval(() => {
+                spawnText();
+                count++;
+                if (count > 600) clearInterval(interval);
+            }, 8); 
+
+            // 화면 점멸 효과
+            let flashCount = 0;
+            const flashInterval = setInterval(() => {
+                body.style.backgroundColor = flashCount % 2 === 0 ? "#300" : "#000";
+                flashCount++;
+                if (flashCount > 10) {
+                    clearInterval(flashInterval);
+                    body.style.backgroundColor = "#000";
+                }
+            }, 80);
+        });
+
+    </script>
+</body>
+</html>
